@@ -408,6 +408,194 @@
       }
     }
 
+    /* Help Button */
+    .help-btn {
+      margin-top: 15px;
+      background: #f97316;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    .help-btn:hover {
+      background: #ea580c;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal-content {
+      background-color: white;
+      margin: 15% auto;
+      padding: 35px 30px;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 450px;
+      position: relative;
+      animation: slideUp 0.3s ease-out;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-content h2 {
+      margin: 0 0 15px 0;
+      font-size: 1.4rem;
+      color: #3B3838;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .modal-description {
+      margin: 0 0 20px 0;
+      font-size: 0.95rem;
+      color: #666;
+      text-align: center;
+      line-height: 1.8;
+      padding: 0 10px;
+    }
+
+    .contact-number {
+      text-align: center;
+      margin: 0 0 30px 0;
+    }
+
+    .phone-number {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #059669;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: all 0.2s ease;
+      display: inline-block;
+    }
+
+    .phone-number:hover {
+      color: #047857;
+      text-decoration: underline;
+      transform: scale(1.02);
+    }
+
+    .close {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      font-size: 28px;
+      font-weight: bold;
+      color: #999;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .close:hover {
+      color: #3B3838;
+    }
+
+    .help-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 25px;
+    }
+
+    .help-action-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 16px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .call-btn {
+      background: #f0fdf4;
+      color: #059669;
+      border-color: #bbf7d0;
+    }
+
+    .call-btn:hover {
+      background: #dcfce7;
+      border-color: #86efac;
+      transform: translateY(-2px);
+    }
+
+    .whatsapp-btn {
+      background: #f0fdf4;
+      color: #16a34a;
+      border-color: #bbf7d0;
+    }
+
+    .whatsapp-btn:hover {
+      background: #dcfce7;
+      border-color: #86efac;
+      transform: translateY(-2px);
+    }
+
+    .help-action-btn .icon {
+      font-size: 26px;
+    }
+
+    .whatsapp-logo {
+      font-size: 26px;
+    }
+
+    .help-action-btn span:last-child {
+      font-size: 13px;
+    }
+
     /* Dark mode support */
     @media (prefers-color-scheme: dark) {
       body {
@@ -427,12 +615,54 @@
         color: #e5e5e5;
       }
 
-      .host-login-btn {
-        background: #3a3a3a;
+      .modal-content {
+        background: #2d2d2d;
         color: #e5e5e5;
       }
 
-      .host-login-btn:hover:not(:disabled) {
-        background: #4a4a4a;
+      .modal-content h2 {
+        color: #e5e5e5;
+      }
+
+      .modal-description {
+        color: #aaa;
+      }
+
+      .phone-number {
+        color: #6ee7b7;
+      }
+
+      .phone-number:hover {
+        color: #a7f3d0;
+      }
+
+      .close {
+        color: #999;
+      }
+
+      .close:hover {
+        color: #e5e5e5;
+      }
+
+      .call-btn {
+        background: #1a3a2a;
+        color: #6ee7b7;
+        border-color: #064e3b;
+      }
+
+      .call-btn:hover {
+        background: #22543d;
+        border-color: #065f46;
+      }
+
+      .whatsapp-btn {
+        background: #1a3a2a;
+        color: #6ee7b7;
+        border-color: #064e3b;
+      }
+
+      .whatsapp-btn:hover {
+        background: #22543d;
+        border-color: #065f46;
       }
     }

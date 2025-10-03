@@ -1,9 +1,7 @@
 class ApiClient {
   constructor() {
     // Use environment-specific API URL
-    this.baseURL = window.location.hostname === 'localhost' 
-      ? 'http://localhost:3001' 
-      : `https://${window.location.hostname.replace('www.', '')}:3001`;
+    this.baseURL = 'http://localhost:3001';
     // Don't load token in constructor - load it dynamically
   }
 
@@ -78,26 +76,6 @@ class ApiClient {
   }
 
   // Auth endpoints
-  async loginHost(firebaseToken) {
-    console.log('Logging in host...');
-    const response = await this.request(window.ENDPOINTS.AUTH.HOST_LOGIN, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${firebaseToken}`
-      }
-    });
-    
-    if (response.token) {
-      this.setToken(response.token);
-    }
-
-    if (response.firebaseToken) {
-      this.setFirebaseToken(response.firebaseToken);
-    }
-    
-    return response;
-  }
-
   async loginParticipant(phone) {
     console.log('Logging in participant...');
     const response = await this.request(window.ENDPOINTS.AUTH.PARTICIPANT_LOGIN, {
@@ -123,66 +101,20 @@ class ApiClient {
     return this.request(window.ENDPOINTS.AUTH.VERIFY_SESSION);
   }
 
-  async refreshFirebaseToken() {
-    console.log('Refreshing Firebase token...');
-    return this.request('/api/auth/refresh-token');
-  }
-
   async logout() {
     await this.request(window.ENDPOINTS.AUTH.LOGOUT, { method: 'POST' });
     this.clearToken();
   }
 
-  // Session endpoints
-  async getSessionCount() {
-    return this.request(window.ENDPOINTS.SESSION.GET_COUNT);
-  }
-
-  async getSessionStatus() {
-    return this.request(window.ENDPOINTS.SESSION.GET_STATUS);
-  }
-
-  async endSession() {
-    return this.request(window.ENDPOINTS.SESSION.END_SESSION, { method: 'POST' });
-  }
-
-  async updateSessionState(data) {
-    return this.request(window.ENDPOINTS.SESSION.UPDATE_STATE, {
-      method: 'POST',
-      body: JSON.stringify(data)
-    });
-  }
-
-  // Chat endpoints
-  async sendMessage(message, to) {
-    return this.request(window.ENDPOINTS.CHAT.SEND_MESSAGE, {
-      method: 'POST',
-      body: JSON.stringify({ message, to })
-    });
-  }
-
-  async getParticipants() {
-    return this.request(window.ENDPOINTS.CHAT.GET_PARTICIPANTS);
-  }
-
   // Stream endpoints
-  async getStreamConfig() {
-    console.log('Getting stream config...');
-    return this.request(window.ENDPOINTS.STREAM.GET_CONFIG);
+  async getVideoInfo() {
+    console.log('Getting video info...');
+    return this.request(window.ENDPOINTS.STREAM.GET_VIDEO_INFO);
   }
 
-  async sendBeacon(userId, state, source) {
-    // Beacon endpoint doesn't use authentication
-    const url = `${this.baseURL}${window.ENDPOINTS.SESSION.BEACON}`;
-    
-    const payload = {
-      userId: userId,
-      state: state,
-      source: source
-    };
-    
-    const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
-    return navigator.sendBeacon(url, blob);
+  async checkLiveStatus(videoId) {
+    console.log('Checking live status for video:', videoId);
+    return this.request(window.ENDPOINTS.STREAM.CHECK_LIVE_STATUS(videoId));
   }
 }
 

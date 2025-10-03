@@ -6,17 +6,13 @@ const compression = require('compression');
 
 const { logger } = require('./utils/logger');
 const { errorHandler } = require('./middleware/error');
-const { generalApiLimiter } = require('./middleware/rateLimit');
 const authRoutes = require('./routes/auth');
-const sessionRoutes = require('./routes/session');
-const chatRoutes = require('./routes/chat');
 const streamRoutes = require('./routes/stream');
-const disconnectMonitor = require('./services/disconnectMonitor');
 
 const app = express();
-const PORT = process.env.PORT || 3001;
+app.set('trust proxy', true);
 
-// Security middleware
+// ---------------- Security middleware ----------------
 app.use(helmet());
 app.use(compression());
 
@@ -26,46 +22,56 @@ app.use(cors({
   credentials: true
 }));
 
-// Body parsing
+// ---------------- CORS configuration ----------------
+const allowedOrigins = [
+  'https://cosmoguru.live',
+  'http://localhost:3000', // dev
+];
+
+app.use(cors({
+  origin: process.env.FRONTEND_URL,
+  credentials: true
+}));
+
+// Make sure OPTIONS preflight always succeeds
+app.options('*', cors());
+
+// ---------------- Body parsing ----------------
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Apply general rate limiting to all API routes
-app.use('/api/', generalApiLimiter);
+app.use((req, res, next) => {
+  console.log('Real IP:', req.ip);
+  console.log('X-Forwarded-For:', req.headers['x-forwarded-for']);
+  console.log('X-Real-IP:', req.headers['x-real-ip']);
+  next();
+});
 
-// Health check endpoint (no rate limiting)
+// ---------------- Routes ----------------
 app.get('/health', (req, res) => {
   res.json({ status: 'OK', timestamp: new Date().toISOString() });
 });
 
 // API routes
 app.use('/api/auth', authRoutes);
-app.use('/api/session', sessionRoutes);
-app.use('/api/chat', chatRoutes);
 app.use('/api/stream', streamRoutes);
 
-// Error handling
+// ---------------- Error handling ----------------
 app.use(errorHandler);
 
-// Start server
-app.listen(PORT, () => {
-  logger.info(`Server running on port http://localhost:${PORT}`);
-  
-  // Start disconnect monitor after server starts
-  disconnectMonitor.start();
-});
+// ---------------- Startup ----------------
+const port = process.env.PORT || 3000;
 
-// Graceful shutdown
-process.on('SIGTERM', () => {
-  logger.info('SIGTERM signal received: closing HTTP server');
-  disconnectMonitor.stop();
-  app.close(() => {
-    logger.info('HTTP server closed');
+if (typeof PhusionPassenger !== 'undefined') {
+  // Running under Passenger (Plesk handles HTTPS on :443)
+  app.listen('passenger', () => {
+    logger.info('Server running under Passenger');
   });
-});
+} else {
+  // Running manually (local dev)
+  app.listen(port, () => {
+    logger.info(`Server running at http://localhost:${port}`);
+  });
+}
 
-process.on('SIGINT', () => {
-  logger.info('SIGINT signal received: closing HTTP server');
-  disconnectMonitor.stop();
-  process.exit(0);
-});
+module.exports = { app, logger };

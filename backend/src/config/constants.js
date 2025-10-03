@@ -25,7 +25,9 @@ module.exports = {
     ACTIVE_USERS_PARTICIPANTS: 'activeUsers/participants',
     ACTIVE_USERS_COUNTS: 'activeUsers/counts',
     ACTIVE_USERS_COUNTS_HOSTS: 'activeUsers/counts/hosts',
-    ACTIVE_USERS_COUNTS_PARTICIPANTS: 'activeUsers/counts/participants'
+    ACTIVE_USERS_COUNTS_PARTICIPANTS: 'activeUsers/counts/participants',
+    STREAM_CONFIG: 'streamConfig',
+    STREAM_CURRENT_VIDEO: 'streamConfig/currentVideo'
   },
   
   // Response messages
