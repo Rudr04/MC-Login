@@ -8,6 +8,7 @@ const { logger } = require('./utils/logger');
 const { errorHandler } = require('./middleware/error');
 const authRoutes = require('./routes/auth');
 const streamRoutes = require('./routes/stream');
+const timeRoutes = require('./routes/time');
 
 const app = express();
 app.set('trust proxy', true);
@@ -55,6 +56,7 @@ app.get('/health', (req, res) => {
 // API routes
 app.use('/api/auth', authRoutes);
 app.use('/api/stream', streamRoutes);
+app.use('/api/time', timeRoutes);
 
 // ---------------- Error handling ----------------
 app.use(errorHandler);

@@ -49,7 +49,10 @@ module.exports = {
       NO_ACTIVE_SESSION: 'No active session found',
       INVALID_INPUT: 'Invalid input provided',
       SESSION_EXPIRED: 'Session has expired',
-      RATE_LIMIT: 'Too many requests'
+      RATE_LIMIT: 'Too many requests',
+	  STREAM_NOT_LIVE: 'MasterClass is not currently live. Please try again when the session starts.',    
+	  STREAM_UPCOMING: 'MasterClass is scheduled but hasn\'t started yet. Please try again when it goes live.',
+	  STREAM_ENDED: 'MasterClass has ended or is not available. Please check back later.'
     }
   },
   

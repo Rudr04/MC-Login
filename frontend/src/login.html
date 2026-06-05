@@ -5,12 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CosmoGuru - Secure Login</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="../public/styles/login.css">
+  <link rel="stylesheet" href="styles/login.css">
+  <link rel="icon" href="assets/images/CG_favicon.png">
 </head>
 <body>
+  <!-- Countdown Section -->
+  <div class="countdown-container" id="countdownSection">
+    <div class="logo">
+      <img src="assets/images/CG_Icon.png" alt="CosmoGuru Logo">
+      <h1>CVPT MasterClass</h1>
+    </div>
+
+    <p class="countdown-subtitle">June 07, 2026 • 10:25 AM IST</p>
+    <h2 class="countdown-title">Starts In</h2>
+	  
+    <div class="countdown-timer">
+      <div class="countdown-block">
+        <span class="countdown-number" id="hours">00</span>
+        <span class="countdown-label">Hours</span>
+      </div>
+      <div class="countdown-block">
+        <span class="countdown-number" id="minutes">00</span>
+        <span class="countdown-label">Minutes</span>
+      </div>
+      <div class="countdown-block">
+        <span class="countdown-number" id="seconds">00</span>
+        <span class="countdown-label">Seconds</span>
+      </div>
+    </div>
+  </div>
   <div class="container">
     <div class="logo">
-      <img src="../public/assets/images/CG_App_Icon.png" alt="CosmoGuru Logo">
+      <img src="assets/images/CG_Icon.png" alt="CosmoGuru Logo">
       <h1>MasterClass</h1>
     </div>
 
@@ -21,42 +47,48 @@
     <div class="form-group">
       <label for="phone">Registered Number</label>
       <div class="input-group">
-        <input type="tel" id="phone" placeholder="+1234567890" maxlength="15" />
+        <input type="tel" id="phone" placeholder="Number" />
         <span class="input-icon">📱</span>
       </div>
     </div>
 
     <button id="participantJoinBtn" class="btn-primary">
       <span id="participantBtnText">Join Now</span>
-    </button>
+    </button>  
     
     <p style="font-size: 0.8rem; color: #666; text-align: center; margin-top: 10px;">
       Enter your pre-registered phone number to join
     </p>
-
-    <button id="helpBtn" class="help-btn" style="display: none;">
-      Need Help?
-    </button>
+	<button id="helpBtn" class="help-btn"
+	  style="display: none;">
+	  find registered number!
+	</button>  
   </div>
-
+	
   <!-- Help Modal -->
   <div id="helpModal" class="modal">
     <div class="modal-content">
       <span class="close">&times;</span>
-      <h2>Don't know your registered number?</h2>
+      <h2>Don't know your registered number?</h2>      
       <p class="modal-description">
-        No worries! Contact us and we'll help you find your registered phone number.
+        No worries! Contact us and we'll help you      
+  find your registered phone number.
       </p>
       <div class="contact-number">
-        <a href="tel:+919727244666" class="phone-number">+91 9727244666</a>
+        <a href="tel:+919727244666"
+  class="phone-number">+91 9727244666</a>
       </div>
       <div class="help-actions">
-        <a href="tel:+919727244666" class="help-action-btn call-btn">
+        <a href="tel:+919727244666"
+  class="help-action-btn call-btn">
           <span class="icon">📞</span>
           <span>Call</span>
         </a>
-        <a href="https://wa.me/919727244666?text=What%27s%20my%20registered%20number%3F" target="_blank" class="help-action-btn whatsapp-btn">
-          <i class="fa-brands fa-whatsapp whatsapp-logo"></i>
+        <a href="https://wa.me/919727244666?text=My%20registered%20number%3F"
+  target="_blank" class="help-action-btn
+  whatsapp-btn">
+          <i class="fa-brands fa-whatsapp
+  whatsapp-logo"></i>
           <span>Message</span>
         </a>
       </div>
@@ -69,6 +101,7 @@
   <script src="js/api/apiClient.js"></script>
   <script src="js/auth/authManager.js"></script>
   <script src="js/utils/helpers.js"></script>
+  <script src="js/utils/countdown.js"></script>
   <script src="js/login.js"></script>
 </body>
 </html>

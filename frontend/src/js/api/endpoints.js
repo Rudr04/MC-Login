@@ -16,7 +16,11 @@ const ENDPOINTS = {
   // Stream endpoints
   STREAM: {
     GET_VIDEO_INFO: `${API_VERSION}/stream/video-info`,
-    CHECK_LIVE_STATUS: (videoId) => `${API_VERSION}/stream/check-live-status/${videoId}`
+	CHECK_LIVE_STATUS: (videoId) => `${API_VERSION}/stream/check-live-status/${videoId}`
+  },
+  TIME: {
+    GET_CURRENT: `${API_VERSION}/time/current`,
+    GET_EVENT_STATUS: `${API_VERSION}/time/event-status`
   },
 
   // Health check (no API prefix)

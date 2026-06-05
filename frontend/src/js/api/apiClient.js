@@ -1,7 +1,7 @@
 class ApiClient {
   constructor() {
     // Use environment-specific API URL
-    this.baseURL = 'http://localhost:3001';
+    this.baseURL ="https://api.cosmoguru.live";
     // Don't load token in constructor - load it dynamically
   }
 
@@ -111,8 +111,13 @@ class ApiClient {
     console.log('Getting video info...');
     return this.request(window.ENDPOINTS.STREAM.GET_VIDEO_INFO);
   }
-
-  async checkLiveStatus(videoId) {
+	
+    async getCurrentServerTime() {
+    console.log('Fetching server time...');
+    return this.request(window.ENDPOINTS.TIME.GET_CURRENT);
+  }
+	
+   async checkLiveStatus(videoId) {
     console.log('Checking live status for video:', videoId);
     return this.request(window.ENDPOINTS.STREAM.CHECK_LIVE_STATUS(videoId));
   }

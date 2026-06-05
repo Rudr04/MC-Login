@@ -9,7 +9,9 @@ const axios = require('axios');
 const router = express.Router();
 
 // Get stream configuration
-router.get('/config', verifyToken, async (req, res) => {
+router.get('/config',
+  verifyToken,
+  async (req, res) => {
   try {
     const videoSnapshot = await db.ref(FIREBASE_PATHS.STREAM_CURRENT_VIDEO).once('value');
     const videoId = videoSnapshot.val();
@@ -33,7 +35,9 @@ router.get('/config', verifyToken, async (req, res) => {
 });
 
 // Get video information for YouTube redirect
-router.get('/video-info', verifyToken, async (req, res) => {
+router.get('/video-info',
+  verifyToken,
+  async (req, res) => {
   try {
     const videoSnapshot = await db.ref(FIREBASE_PATHS.STREAM_CURRENT_VIDEO).once('value');
     const videoId = videoSnapshot.val();
@@ -56,9 +60,10 @@ router.get('/video-info', verifyToken, async (req, res) => {
     });
   }
 });
-
 // Check if video is currently live
-router.get('/check-live-status/:videoId', verifyToken, async (req, res) => {
+router.get('/check-live-status/:videoId',
+  verifyToken,
+  async (req, res) => {
   try {
     const { videoId } = req.params;
     const apiKey = process.env.YOUTUBE_API_KEY;

@@ -23,7 +23,9 @@ router.post('/participant/login',
 });
 
 // Verify session
-router.get('/verify', verifyToken, async (req, res, next) => {
+router.get('/verify',
+  verifyToken,
+  async (req, res, next) => {
   try {
     const result = await authService.verifySession(req.headers.authorization?.split(' ')[1]);
     res.json({
@@ -36,7 +38,8 @@ router.get('/verify', verifyToken, async (req, res, next) => {
 });
 
 // Logout
-router.post('/logout', async (req, res, next) => {
+router.post('/logout',
+  async (req, res, next) => {
   try {
     const token = req.headers.authorization?.split(' ')[1];
     await authService.logout(token);
